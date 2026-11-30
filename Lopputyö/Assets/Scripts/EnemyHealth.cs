@@ -7,28 +7,29 @@ public class EnemyHealth : MonoBehaviour
     public int MaxHealth = 50;
     public int CurrentHealth = 50;
 
-    public event Action OnHealthChange;
+    private EnemeyHealthBar healthBar;
 
     private void Awake()
     {
         CurrentHealth = MaxHealth;
+
+        
     }
 
     private void Start()
     {
-        OnHealthChange?.Invoke();
+        UpdateHealthBar();
+        healthBar = GetComponentInChildren<EnemeyHealthBar>(true);
     }
 
     public void TakeDamage(int damage)
     {
         CurrentHealth -= damage;
+        CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
 
-        if (CurrentHealth < 0)
-        {
-            CurrentHealth = 0;
-        }
+        UpdateHealthBar();
 
-        OnHealthChange?.Invoke();
+        Debug.Log("Enemy HP: " + CurrentHealth);
 
         if (CurrentHealth <= 0)
         {
@@ -36,16 +37,12 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    public void Heal(int amount)
+    private void UpdateHealthBar()
     {
-        CurrentHealth += amount;
-
-        if (CurrentHealth > MaxHealth)
+        if (healthBar != null)
         {
-            CurrentHealth = MaxHealth;
+            healthBar.SetHealth(CurrentHealth, MaxHealth);
         }
-
-        OnHealthChange?.Invoke();
     }
 
     private void Die()
