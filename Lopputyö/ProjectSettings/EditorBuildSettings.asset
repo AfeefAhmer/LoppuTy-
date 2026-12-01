@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level 1 Talo.unity
     guid: ad99f7ce0752d214195b1f911bb8a65b
+  - enabled: 1
+    path: Assets/Scenes/city.unity
+    guid: caa55bf700c1b8d4cb0b324715674129
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
