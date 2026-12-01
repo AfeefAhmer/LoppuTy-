@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 // Left click = shoot (hold if Automatic is ticked), R = reload.
-// Plays your shoot / reload animations and damages anything with IDamageable.
+// Animates itself with code (recoil + reload), or can use your own Animator instead.
 public class Gun : Item
 {
     [Header("Shooting")]
@@ -16,12 +16,26 @@ public class Gun : Item
     public int reserveAmmo = 48;
     public bool infiniteReserve = false;
     public bool autoReloadWhenEmpty = true;
-    public float reloadTime = 0f;       // 0 = use the length of your reload animation clip
+    public float reloadTime = 0f;       // 0 = automatic (1.6s, or your clip's length if not using code animation)
 
-    [Header("Animations")]
+    [Header("Code Animation")]
+    public bool proceduralAnimation = true;   // animates the gun with code. Turns your Animator off.
+
+    [Header("Recoil")]
+    public Vector3 recoilKick = new Vector3(0f, 0.01f, -0.07f);   // how far back the gun jumps per shot
+    public Vector3 recoilTilt = new Vector3(-5f, 1.5f, 1f);       // pitch up, random yaw, random roll per shot
+    public float recoilSnap = 40f;      // how fast it kicks
+    public float recoilReturn = 12f;    // how fast it settles back
+    public float maxRecoil = 2.5f;      // limits stacking during automatic fire
+
+    [Header("Reload Animation")]
+    public Vector3 reloadPosition = new Vector3(0.04f, -0.16f, -0.03f);   // where the gun drops to
+    public Vector3 reloadRotation = new Vector3(22f, 8f, -30f);           // how it tilts (x = muzzle down, z = roll)
+
+    [Header("Your Own Animator (only if Code Animation is off)")]
     public Animator animator;           // leave empty to find it on the gun automatically
     public bool useTriggers = true;     // true = Animator triggers, false = play states by name
-    public string shootAnim = "Shoot";  // trigger name (or state name)
+    public string shootAnim = "Shoot";
     public string reloadAnim = "Reload";
 
     [Header("Effects (optional)")]
@@ -39,6 +53,11 @@ public class Gun : Item
     bool held;
     float nextShotTime;
 
+    // animation state
+    Vector3 recoilTargetPos, recoilCurPos;
+    Vector3 recoilTargetRot, recoilCurRot;
+    Vector3 reloadPosOffset, reloadRotOffset;
+
     public int Ammo { get { return ammo; } }
 
     protected override void Awake()
@@ -48,6 +67,9 @@ public class Gun : Item
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (audioSource == null) audioSource = GetComponent<AudioSource>();
+
+        // An Animator would fight the code animation, so switch it off
+        if (proceduralAnimation && animator != null) animator.enabled = false;
     }
 
     public override void OnEquipped(Transform hand)
@@ -55,6 +77,7 @@ public class Gun : Item
         base.OnEquipped(hand);
         held = true;
         reloading = false;
+        ResetAnimation();
     }
 
     public override void OnUnequipped()
@@ -67,6 +90,7 @@ public class Gun : Item
     {
         held = false;
         reloading = false;
+        ResetAnimation();
         base.OnDropped(position, force);
     }
 
@@ -91,6 +115,30 @@ public class Gun : Item
         if (Input.GetKeyDown(KeyCode.R)) TryReload();
     }
 
+    // Applies the animation on top of where the gun is held
+    void LateUpdate()
+    {
+        if (!held || !proceduralAnimation) return;
+
+        float dt = Time.deltaTime;
+
+        // The kick decays back to zero, and the gun chases the kick
+        recoilTargetPos = Vector3.Lerp(recoilTargetPos, Vector3.zero, recoilReturn * dt);
+        recoilTargetRot = Vector3.Lerp(recoilTargetRot, Vector3.zero, recoilReturn * dt);
+        recoilCurPos = Vector3.Lerp(recoilCurPos, recoilTargetPos, recoilSnap * dt);
+        recoilCurRot = Vector3.Lerp(recoilCurRot, recoilTargetRot, recoilSnap * dt);
+
+        transform.localPosition = heldPosition + recoilCurPos + reloadPosOffset;
+        transform.localRotation = Quaternion.Euler(recoilCurRot + reloadRotOffset) * Quaternion.Euler(heldRotation);
+    }
+
+    void ResetAnimation()
+    {
+        recoilTargetPos = recoilCurPos = Vector3.zero;
+        recoilTargetRot = recoilCurRot = Vector3.zero;
+        reloadPosOffset = reloadRotOffset = Vector3.zero;
+    }
+
     // ---------- Shooting ----------
 
     void TryShoot()
@@ -106,11 +154,27 @@ public class Gun : Item
         nextShotTime = Time.time + fireRate;
         ammo--;
 
+        AddRecoil();
         PlayAnim(shootAnim);
         if (muzzleFlash != null) muzzleFlash.Play();
         PlaySound(shootSound);
 
         FireRay();
+    }
+
+    void AddRecoil()
+    {
+        if (!proceduralAnimation) return;
+
+        recoilTargetPos += recoilKick;
+        recoilTargetRot += new Vector3(
+            recoilTilt.x,
+            Random.Range(-recoilTilt.y, recoilTilt.y),
+            Random.Range(-recoilTilt.z, recoilTilt.z));
+
+        // Don't let automatic fire stack up forever
+        recoilTargetPos = Vector3.ClampMagnitude(recoilTargetPos, recoilKick.magnitude * maxRecoil);
+        recoilTargetRot = Vector3.ClampMagnitude(recoilTargetRot, recoilTilt.magnitude * maxRecoil);
     }
 
     void FireRay()
@@ -162,9 +226,12 @@ public class Gun : Item
         PlayAnim(reloadAnim);
         PlaySound(reloadSound);
 
-        float time = reloadTime > 0f ? reloadTime : ClipLength(reloadAnim);
+        float time = reloadTime;
+        if (time <= 0f) time = proceduralAnimation ? 1.6f : ClipLength(reloadAnim);
         if (time <= 0f) time = 1.5f;
-        yield return new WaitForSeconds(time);
+
+        if (proceduralAnimation) yield return ReloadMotion(time);
+        else yield return new WaitForSeconds(time);
 
         int needed = magazineSize - ammo;
         int taken = infiniteReserve ? needed : Mathf.Min(needed, reserveAmmo);
@@ -174,10 +241,66 @@ public class Gun : Item
         reloading = false;
     }
 
-    // ---------- Animation / sound helpers ----------
+    struct ReloadKey
+    {
+        public Vector3 pos, rot;
+        public float fraction;   // share of the total reload time
+
+        public ReloadKey(Vector3 pos, Vector3 rot, float fraction)
+        {
+            this.pos = pos;
+            this.rot = rot;
+            this.fraction = fraction;
+        }
+    }
+
+    // Lower and tilt the gun, drop the mag, swap it, slam it in, rack the slide, come back up
+    IEnumerator ReloadMotion(float total)
+    {
+        Vector3 lp = reloadPosition;
+        Vector3 lr = reloadRotation;
+
+        ReloadKey[] keys = new ReloadKey[]
+        {
+            new ReloadKey(lp,                                   lr,                                  0.25f), // lower and tilt
+            new ReloadKey(lp + new Vector3(0f, -0.04f, 0f),     lr + new Vector3(3f, 0f, -2f),       0.08f), // old mag drops out
+            new ReloadKey(lp + new Vector3(0f, 0.02f, 0f),      lr + new Vector3(-2f, 0f, 1f),       0.30f), // swapping mags
+            new ReloadKey(lp + new Vector3(0f, 0.04f, 0f),      lr + new Vector3(-5f, 0f, 2f),       0.08f), // new mag slams in
+            new ReloadKey(new Vector3(0.02f, -0.05f, -0.08f),   new Vector3(8f, 3f, -10f),           0.12f), // rack the slide
+            new ReloadKey(Vector3.zero,                         Vector3.zero,                        0.17f)  // back to aiming
+        };
+
+        Vector3 fromPos = Vector3.zero;
+        Vector3 fromRot = Vector3.zero;
+
+        foreach (ReloadKey key in keys)
+        {
+            float duration = total * key.fraction;
+
+            for (float t = 0f; t < duration; t += Time.deltaTime)
+            {
+                float k = t / duration;
+                float e = k * k * (3f - 2f * k);
+                reloadPosOffset = Vector3.Lerp(fromPos, key.pos, e);
+                reloadRotOffset = Vector3.Lerp(fromRot, key.rot, e);
+                yield return null;
+            }
+
+            reloadPosOffset = key.pos;
+            reloadRotOffset = key.rot;
+            fromPos = key.pos;
+            fromRot = key.rot;
+        }
+
+        reloadPosOffset = Vector3.zero;
+        reloadRotOffset = Vector3.zero;
+    }
+
+    // ---------- Animator / sound helpers (only used when Code Animation is off) ----------
 
     void PlayAnim(string name)
     {
+        if (proceduralAnimation) return;
         if (animator == null || string.IsNullOrEmpty(name)) return;
 
         if (useTriggers)
