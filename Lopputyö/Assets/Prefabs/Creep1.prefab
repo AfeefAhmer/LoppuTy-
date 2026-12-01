@@ -103,11 +103,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   player: {fileID: 0}
   moveSpeed: 3
-  detectionRange: 10
+  detectionRange: 20
   attackRange: 2
   damage: 10
-  attackPreparationTime: 1
-  attackCooldown: 2
+  attackPreparationTime: 2
+  attackCooldown: 0
 --- !u!65 &6827024021597642576
 BoxCollider:
   m_ObjectHideFlags: 0
