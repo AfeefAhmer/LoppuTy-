@@ -5708,12 +5708,13 @@ MonoBehaviour:
   noteTextAreaUI: {fileID: 1976427525}
   noteText: "Hello, child! Your mother and father are not at home because there are
     people destroying the city. You are safe inside your house. Find the keys and
-    unlock the doors. The main door needs a password to open. The password has four
+    unlock the doors.  The main door needs a password to open. The password has four
     digits, and you can find the numbers in different places around the house. You
-    can find the correct order of the code from the colored squares next to the door.
-    Good luck! Game Controls \u2022 E \u2013 Pick up items. \u2022 G \u2013 Drop
-    items. \u2022 R \u2013 Open and close doors and drawers. \u2022 T \u2013 Open
-    a paper and read its contents. \u2022 X \u2013 Close the paper."
+    can find the correct order of the code from the colored squares next to the door. 
+    Key information:  The brown key unlocks the bathroom door. The blue key unlocks
+    the brown cabinet. Good luck!  Game Controls  E \u2013 Pick up items. G \u2013
+    Drop items. R \u2013 Open and close doors and drawers. T \u2013 Open a paper
+    and read its contents. X \u2013 Close the paper. :::"
   openEvent:
     m_PersistentCalls:
       m_Calls:
