@@ -1,37 +1,40 @@
-
 using UnityEngine;
-using System;
 
-public class EnemyHealth : MonoBehaviour
+// Put this on your enemy (it needs a Collider too).
+// Guns, bats and knives damage it through IDamageable, and it updates the health bar.
+public class EnemyHealth : MonoBehaviour, IDamageable
 {
-    public int MaxHealth = 50;
-    public int CurrentHealth = 50;
+    public float MaxHealth = 50f;
+    public float CurrentHealth = 50f;
 
     private EnemeyHealthBar healthBar;
+    private bool isDead;
 
     private void Awake()
     {
         CurrentHealth = MaxHealth;
-
-        
     }
 
     private void Start()
     {
-        UpdateHealthBar();
+        // Find the bar first, then show the starting health
         healthBar = GetComponentInChildren<EnemeyHealthBar>(true);
+        UpdateHealthBar();
     }
 
-    public void TakeDamage(int damage)
+    // Called by weapons (IDamageable)
+    public void TakeDamage(float amount)
     {
-        CurrentHealth -= damage;
-        CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
+        if (isDead) return;
+
+        CurrentHealth -= amount;
+        CurrentHealth = Mathf.Clamp(CurrentHealth, 0f, MaxHealth);
 
         UpdateHealthBar();
 
-        Debug.Log("Enemy HP: " + CurrentHealth);
+        Debug.Log(name + " took " + amount + " damage. Health: " + CurrentHealth);
 
-        if (CurrentHealth <= 0)
+        if (CurrentHealth <= 0f)
         {
             Die();
         }
@@ -41,13 +44,14 @@ public class EnemyHealth : MonoBehaviour
     {
         if (healthBar != null)
         {
-            healthBar.SetHealth(CurrentHealth, MaxHealth);
+            healthBar.SetHealth(Mathf.CeilToInt(CurrentHealth), Mathf.CeilToInt(MaxHealth));
         }
     }
 
     private void Die()
     {
-        Debug.Log("Enemy died!");
+        isDead = true;
+        Debug.Log(name + " died!");
         Destroy(gameObject);
     }
 }
