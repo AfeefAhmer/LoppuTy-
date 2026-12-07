@@ -75,15 +75,15 @@ public class PlayerHealth : MonoBehaviour
             gameOverText.color = Color.red;
         }
 
-        // Disable player movement and other controls
-        foreach (MonoBehaviour script in scriptsToDisable)
+        // Disable all player scripts
+        MonoBehaviour[] allScripts = GetComponentsInChildren<MonoBehaviour>();
+
+        foreach (MonoBehaviour script in allScripts)
         {
-            if (script != null)
+            if (script != this)
             {
                 script.enabled = false;
             }
         }
-
-        // Do not destroy Player or Camera
     }
 }

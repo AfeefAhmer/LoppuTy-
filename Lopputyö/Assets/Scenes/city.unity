@@ -184,6 +184,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96f5c8fbe4b7c0141b5ba8c462960028, type: 3}
+--- !u!114 &29549224 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6146083253952069835, guid: f04a011071093f244ae24a8768c25f0f, type: 3}
+  m_PrefabInstance: {fileID: 1462023852}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59091ba884a005840a19f074ccb58476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bat
+--- !u!114 &33738943 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4997866992866636859, guid: 45ee06584c4088e4aa0f983c6f266269, type: 3}
+  m_PrefabInstance: {fileID: 1119342458}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f0e8fb407e8fd408de01de34909c65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knife
 --- !u!1001 &41876410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -253,18 +275,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 625215238787759213, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+      propertyPath: moveSpeed
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
       propertyPath: gameOverText
       value: 
       objectReference: {fileID: 681114631}
     - target: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
       propertyPath: scriptsToDisable.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
       propertyPath: 'scriptsToDisable.Array.data[0]'
       value: 
       objectReference: {fileID: 1714926167}
+    - target: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+      propertyPath: 'scriptsToDisable.Array.data[1]'
+      value: 
+      objectReference: {fileID: 339985804}
+    - target: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+      propertyPath: 'scriptsToDisable.Array.data[2]'
+      value: 
+      objectReference: {fileID: 33738943}
+    - target: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+      propertyPath: 'scriptsToDisable.Array.data[3]'
+      value: 
+      objectReference: {fileID: 29549224}
+    - target: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+      propertyPath: 'scriptsToDisable.Array.data[4]'
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5440775512703391113, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
       propertyPath: m_Name
       value: Pelaaja
@@ -315,6 +357,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+--- !u!114 &339985804 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2721633009511508959, guid: 93eee41edf6971f44b6895483896e2e6, type: 3}
+  m_PrefabInstance: {fileID: 1439067508}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec5c3fa387b9dac4884f44170ff55ff3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gun
 --- !u!1001 &551873912
 PrefabInstance:
   m_ObjectHideFlags: 0

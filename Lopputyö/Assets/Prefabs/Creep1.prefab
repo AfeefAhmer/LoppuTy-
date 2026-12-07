@@ -102,12 +102,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   player: {fileID: 0}
-  moveSpeed: 3
-  detectionRange: 20
+  moveSpeed: 8
+  detectionRange: 30
   attackRange: 2
   damage: 10
-  attackPreparationTime: 2
-  attackCooldown: 0
+  attackPreparationTime: 0
+  attackCooldown: 1
 --- !u!65 &6827024021597642576
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -388,7 +388,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
   fill: {fileID: 7178338856378820468}
-  maxWidth: 100
 --- !u!1001 &9219696781247181784
 PrefabInstance:
   m_ObjectHideFlags: 0
