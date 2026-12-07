@@ -1,17 +1,31 @@
 
 using UnityEngine;
 using System;
+using TMPro;
 
 public class PlayerHealth : MonoBehaviour
 {
     public int MaxHealth = 100;
-    public int CurrentHealth = 120;
+    public int CurrentHealth = 100;
+
+    [Header("Game Over")]
+    public TMP_Text gameOverText;
+
+    [Header("Player Controls")]
+    public MonoBehaviour[] scriptsToDisable;
 
     public event Action OnHealthChange;
+
+    private bool isDead = false;
 
     private void Awake()
     {
         CurrentHealth = MaxHealth;
+
+        if (gameOverText != null)
+        {
+            gameOverText.text = "";
+        }
     }
 
     private void Start()
@@ -21,6 +35,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (isDead)
+            return;
+
         CurrentHealth -= damage;
         CurrentHealth = Mathf.Max(0, CurrentHealth);
 
@@ -34,15 +51,39 @@ public class PlayerHealth : MonoBehaviour
 
     public void Heal(int amount)
     {
+        if (isDead)
+            return;
+
         CurrentHealth += amount;
         CurrentHealth = Mathf.Min(CurrentHealth, MaxHealth);
 
         OnHealthChange?.Invoke();
     }
 
-    void Die()
+    private void Die()
     {
+        if (isDead)
+            return;
+
+        isDead = true;
+
         Debug.Log("Player died!");
-        Destroy(gameObject);
+
+        if (gameOverText != null)
+        {
+            gameOverText.text = "GAME OVER";
+            gameOverText.color = Color.red;
+        }
+
+        // Disable player movement and other controls
+        foreach (MonoBehaviour script in scriptsToDisable)
+        {
+            if (script != null)
+            {
+                script.enabled = false;
+            }
+        }
+
+        // Do not destroy Player or Camera
     }
 }
