@@ -102,7 +102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   player: {fileID: 0}
-  moveSpeed: 8
+  moveSpeed: 20
   detectionRange: 30
   attackRange: 2
   damage: 10
