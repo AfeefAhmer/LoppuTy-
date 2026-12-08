@@ -13,6 +13,10 @@ public class DoorController : MonoBehaviour
     [Header("Animation")]
     public string animBoolName = "isOpen_Obj_";
 
+    [Header("Door Audio")]
+    public AudioSource audioSource;
+    public AudioClip openSound;
+
     private Transform player;
     private PlayerHand playerHand;
 
@@ -41,6 +45,9 @@ public class DoorController : MonoBehaviour
 
         if (moveableObject == null)
             Debug.LogError("DoorController: MoveableObject puuttuu!");
+
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -99,6 +106,12 @@ public class DoorController : MonoBehaviour
         anim.SetBool(currentAnimBool, true);
 
         isOpen = true;
+
+        // Soitetaan oven avaus‰‰ni.
+        if (audioSource != null && openSound != null)
+        {
+            audioSource.PlayOneShot(openSound);
+        }
 
         Debug.Log("Ovi avattu avaimella!");
     }
