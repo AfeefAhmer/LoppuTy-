@@ -144,11 +144,11 @@ MonoBehaviour:
   MaxHealth: 100
   CurrentHealth: 100
   hitVFX: {fileID: 7275548786892498063, guid: 5bc9a0bf98f67d240a936bf476ba2082, type: 3}
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 6bcbf0adc9cc2634e9521f1698368c3c, type: 3}
   effectOffset: {x: 0, y: 1, z: 0}
   sprayAwayFromPlayer: 1
   deathVFX: {fileID: 362261158077530393, guid: 20fda529c996a334da7fd65b48ea40df, type: 3}
-  deathSound: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: 8f61c9963c60c074e9589374ca08bde4, type: 3}
   vfxLifetime: 3
   soundVolume: 1
 --- !u!1001 &1612876075854071746
