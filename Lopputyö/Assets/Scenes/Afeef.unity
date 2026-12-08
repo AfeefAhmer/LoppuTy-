@@ -140,6 +140,8 @@ MonoBehaviour:
   interactionDistance: 3
   interactKey: 114
   animBoolName: isOpen_Obj_
+  audioSource: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1001 &168057184
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -298,6 +300,8 @@ MonoBehaviour:
   interactionDistance: 3
   interactKey: 114
   animBoolName: isOpen_Obj_
+  audioSource: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1 &609167962 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 33269b2b610f4c245a712795c1927939, type: 3}
@@ -339,11 +343,6 @@ MonoBehaviour:
   itemName: Item
   heldPosition: {x: 0, y: 0, z: 0}
   heldRotation: {x: 0, y: 0, z: 0}
---- !u!1 &628375068 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2272661138118630994, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
-  m_PrefabInstance: {fileID: 6734534884498377212}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &699416788 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1000014048589844, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
@@ -370,6 +369,8 @@ MonoBehaviour:
   interactionDistance: 2
   interactKey: 114
   animBoolName: isOpen_Obj_
+  audioSource: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1001 &735419228
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1417,6 +1418,8 @@ MonoBehaviour:
   interactionDistance: 3
   interactKey: 114
   animBoolName: isOpen_Obj_
+  audioSource: {fileID: 0}
+  openSound: {fileID: 0}
 --- !u!1001 &1886500394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1827,7 +1830,7 @@ PrefabInstance:
     - target: {fileID: 6166481910786974645, guid: cdef57165f902454490a67b60b9bdba5, type: 3}
       propertyPath: portalPrefab
       value: 
-      objectReference: {fileID: 628375068}
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2244,7 +2247,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1001 &6734534884498377212
+--- !u!1001 &8306038311391151945
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2252,55 +2255,55 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2272661138118630994, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
-      propertyPath: m_Name
-      value: Portal
-      objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -23.79
+      value: -21.405458
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5
+      value: 0.099999666
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.43
+      value: -1.7598302
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7718396884926622436, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+    - target: {fileID: 8149721898497464966, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8807157698254043092, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
+      propertyPath: m_Name
+      value: PortalSeven
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
 --- !u!4 &8445449999007768836
 Transform:
   m_ObjectHideFlags: 0
@@ -2409,6 +2412,6 @@ SceneRoots:
   - {fileID: 4104982671558873151}
   - {fileID: 2374159945817776462}
   - {fileID: 882654452}
-  - {fileID: 6734534884498377212}
   - {fileID: 8466992238736074833}
   - {fileID: 203908502627319745}
+  - {fileID: 8306038311391151945}

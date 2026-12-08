@@ -1826,7 +1826,7 @@ PrefabInstance:
     - target: {fileID: 6166481910786974645, guid: cdef57165f902454490a67b60b9bdba5, type: 3}
       propertyPath: portalPrefab
       value: 
-      objectReference: {fileID: 2272661138118630994, guid: aae5d66217d904448b487e2f90628c4f, type: 3}
+      objectReference: {fileID: 8807157698254043092, guid: ed639ba0fd18f974d8a4e3dd06804fca, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
