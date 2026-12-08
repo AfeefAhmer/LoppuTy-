@@ -117,4 +117,20 @@ public class MoveObjectController : MonoBehaviour
         anim.enabled = true;
         anim.SetBool(animationName, true);
     }
+    public bool IsOpen()
+    {
+        if (anim == null)
+            return false;
+
+        MoveableObject moveableObject =
+            GetComponent<MoveableObject>();
+
+        if (moveableObject == null)
+            return false;
+
+        string animationName =
+            animBoolName + moveableObject.objectNumber;
+
+        return anim.GetBool(animationName);
+    }
 }
