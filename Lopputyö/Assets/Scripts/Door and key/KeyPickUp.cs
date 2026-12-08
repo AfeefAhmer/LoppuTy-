@@ -4,6 +4,8 @@ using UnityEngine;
 public class KeyPickup : MonoBehaviour
 {
     public KeyCode pickupKey = KeyCode.E;
+    public float pickupDistance = 3f;
+    public Camera playerCamera;
 
     private PlayerHand hand;
 
@@ -13,6 +15,9 @@ public class KeyPickup : MonoBehaviour
 
         if (hand == null)
             hand = GetComponentInParent<PlayerHand>();
+
+        if (playerCamera == null)
+            playerCamera = Camera.main;
     }
 
     void Update()
@@ -25,21 +30,34 @@ public class KeyPickup : MonoBehaviour
 
     void TryPickupKey()
     {
-        if (hand == null) return;
+        if (hand == null || playerCamera == null)
+            return;
 
-        KeyItem[] keys = FindObjectsByType<KeyItem>(
-            FindObjectsSortMode.None
+        Ray ray = new Ray(
+            playerCamera.transform.position,
+            playerCamera.transform.forward
         );
 
-        foreach (KeyItem key in keys)
+        RaycastHit hit;
+
+        if (Physics.Raycast(
+            ray,
+            out hit,
+            pickupDistance,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore))
         {
-            if (key.gameObject.activeInHierarchy &&
-                key.CanPickup(transform.position))
+            KeyItem key =
+                hit.collider.GetComponentInParent<KeyItem>();
+
+            if (key != null)
             {
                 hand.AddItem(key);
                 Debug.Log("Avain poimittu!");
                 return;
             }
+
+            Debug.Log("Tie avaimeen on estetty: " + hit.collider.name);
         }
     }
 }

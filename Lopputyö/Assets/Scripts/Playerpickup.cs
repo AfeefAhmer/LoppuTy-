@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class PlayerPickup : MonoBehaviour
@@ -12,6 +13,7 @@ public class PlayerPickup : MonoBehaviour
         hand = GetComponent<PlayerHand>();
         if (hand == null) hand = GetComponentInParent<PlayerHand>();
         if (hand == null) hand = GetComponentInChildren<PlayerHand>();
+
         if (hand == null)
             Debug.LogError("PlayerPickup: no PlayerHand found. Add PlayerHand to the player.", this);
     }
@@ -25,7 +27,12 @@ public class PlayerPickup : MonoBehaviour
     {
         if (hand == null) return;
 
-        Collider[] hits = Physics.OverlapSphere(transform.position, pickupRadius, ~0, QueryTriggerInteraction.Collide);
+        Collider[] hits = Physics.OverlapSphere(
+            transform.position,
+            pickupRadius,
+            ~0,
+            QueryTriggerInteraction.Collide
+        );
 
         Item closest = null;
         float closestDist = Mathf.Infinity;
@@ -35,7 +42,14 @@ public class PlayerPickup : MonoBehaviour
             Item item = hit.GetComponentInParent<Item>();
             if (item == null) continue;
 
-            float dist = Vector3.Distance(transform.position, item.transform.position);
+            // Avaimet poimitaan erikseen KeyPickup-skriptillä.
+            if (item is KeyItem) continue;
+
+            float dist = Vector3.Distance(
+                transform.position,
+                item.transform.position
+            );
+
             if (dist < closestDist)
             {
                 closestDist = dist;
