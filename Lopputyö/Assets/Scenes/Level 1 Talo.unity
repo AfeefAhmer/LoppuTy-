@@ -11041,6 +11041,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BackgroundMusic
       objectReference: {fileID: 0}
+    - target: {fileID: 560080305083574761, guid: bfe0827f32f29b64d935f979cb518a78, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 2cdf1f2c5480cbe49b3dc947f48705cd, type: 3}
     - target: {fileID: 1517790779119694234, guid: bfe0827f32f29b64d935f979cb518a78, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.04786
