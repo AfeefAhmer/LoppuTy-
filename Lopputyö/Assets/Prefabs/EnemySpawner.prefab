@@ -44,8 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a32c2c5f0507f64db7fb3f19d8cbd44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 1281988050175828154, guid: fbf495c8a98bc06449a8ef5df42a74e6, type: 3}
+  enemyPrefab: {fileID: 6156654044370938083, guid: 5ee0a907d0b6ef24dad5ff23cd938d1f, type: 3}
   spawnInterval: 5
   enemiesPerWave: 3
-  maxTotalEnemies: 3
+  maxTotalEnemies: 18
   spawnRadius: 10

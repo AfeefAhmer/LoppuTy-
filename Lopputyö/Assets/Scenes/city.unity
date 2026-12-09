@@ -1270,10 +1270,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: maxTotalEnemies
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 6027690376172935991, guid: e050630c51458954a9a561069955ca18, type: 3}
       propertyPath: m_Name
       value: EnemySpawner
@@ -1331,14 +1327,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: enemyPrefab
-      value: 
-      objectReference: {fileID: 6156654044370938083, guid: 5ee0a907d0b6ef24dad5ff23cd938d1f, type: 3}
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: maxTotalEnemies
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 6027690376172935991, guid: e050630c51458954a9a561069955ca18, type: 3}
       propertyPath: m_Name
       value: EnemySpawner (5)
@@ -2152,14 +2140,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: enemyPrefab
-      value: 
-      objectReference: {fileID: 6077944765380573309, guid: 227cb198a7f676040bf60cbad0fab370, type: 3}
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: maxTotalEnemies
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 6027690376172935991, guid: e050630c51458954a9a561069955ca18, type: 3}
       propertyPath: m_Name
       value: EnemySpawner (1)
@@ -2498,14 +2478,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: enemyPrefab
-      value: 
-      objectReference: {fileID: 6077944765380573309, guid: 227cb198a7f676040bf60cbad0fab370, type: 3}
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: maxTotalEnemies
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 6027690376172935991, guid: e050630c51458954a9a561069955ca18, type: 3}
       propertyPath: m_Name
       value: EnemySpawner (4)
@@ -3271,10 +3243,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: maxTotalEnemies
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 6027690376172935991, guid: e050630c51458954a9a561069955ca18, type: 3}
       propertyPath: m_Name
       value: EnemySpawner (3)
@@ -4550,14 +4518,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: enemyPrefab
-      value: 
-      objectReference: {fileID: 6156654044370938083, guid: 5ee0a907d0b6ef24dad5ff23cd938d1f, type: 3}
-    - target: {fileID: 56880739347638838, guid: e050630c51458954a9a561069955ca18, type: 3}
-      propertyPath: maxTotalEnemies
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 6027690376172935991, guid: e050630c51458954a9a561069955ca18, type: 3}
       propertyPath: m_Name
       value: EnemySpawner (2)
@@ -5630,9 +5590,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1010374982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -254.91824, y: -104.06775}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 127.08176, y: 41.93225}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1810122802
