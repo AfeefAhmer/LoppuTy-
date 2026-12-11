@@ -6,16 +6,15 @@ using System.Collections;
 public class Keypad : MonoBehaviour
 {
     [SerializeField] private TMP_Text Ans;
-    [SerializeField] private MoveObjectController door;
+    [SerializeField] private KeypadDoor door;
     [SerializeField] private KeypadVisibility visibility;
 
     private string Answer = "6379";
-
     private bool unlocked = false;
 
     public void Number(int number)
     {
-        if (unlocked)
+        if (unlocked || Ans == null)
             return;
 
         Ans.text += number.ToString();
@@ -26,12 +25,29 @@ public class Keypad : MonoBehaviour
         if (unlocked)
             return;
 
+        if (Ans == null)
+        {
+            Debug.LogError("Keypad: Ans Text puuttuu!");
+            return;
+        }
+
         if (Ans.text == Answer)
         {
+            if (door == null)
+            {
+                Debug.LogError("Keypad: KeypadDoor puuttuu Inspectorista!");
+                return;
+            }
+
+            if (visibility == null)
+            {
+                Debug.LogError("Keypad: KeypadVisibility puuttuu Inspectorista!");
+                return;
+            }
+
+            door.UnlockAndOpen();
+
             unlocked = true;
-
-            door.OpenDoor();
-
             visibility.Unlock();
         }
         else
@@ -49,9 +65,12 @@ public class Keypad : MonoBehaviour
 
         Ans.text = "";
     }
+
     public void ResetCode()
     {
         StopAllCoroutines();
-        Ans.text = "";
+
+        if (Ans != null)
+            Ans.text = "";
     }
 }

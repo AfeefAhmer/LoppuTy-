@@ -5493,7 +5493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Keypad
   Ans: {fileID: 209400168}
-  door: {fileID: 1841802750}
+  door: {fileID: 1841802752}
   visibility: {fileID: 1660452900}
 --- !u!114 &739258406
 MonoBehaviour:
@@ -7723,7 +7723,7 @@ PrefabInstance:
     - target: {fileID: 7290171933352143876, guid: 2999dcdc8c11c1d4da363dccf6f1f161, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: c4067b7dc58485148b1ab0d675396c49, type: 2}
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 7290171933352143876, guid: 2999dcdc8c11c1d4da363dccf6f1f161, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
@@ -9464,6 +9464,7 @@ PrefabInstance:
     - {fileID: 114000010489010410, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
     - {fileID: 114000012636205018, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
     - {fileID: 114000014132392358, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
+    - {fileID: 114000011474539018, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
     m_RemovedGameObjects:
     - {fileID: 1871360649114042, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
     - {fileID: 1000012531682486, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
@@ -9493,6 +9494,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1000010728641318, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1841802751}
+    - targetCorrespondingSourceObject: {fileID: 1000010728641318, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1841802752}
     - targetCorrespondingSourceObject: {fileID: 1000013498615282, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 147681032}
@@ -9535,17 +9539,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4000012047744974, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
   m_PrefabInstance: {fileID: 1796107974}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1841802750 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 114000011474539018, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
-  m_PrefabInstance: {fileID: 1796107974}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1796107975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3174ace299f2b4c80baf44a6283329cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!82 &1841802751
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9643,6 +9636,30 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1841802752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796107975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f550863c6d39be4f9074bd5299295b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeypadDoor
+  moveableObject: {fileID: 1841802753}
+--- !u!114 &1841802753 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 114000011125610996, guid: 23d25b2e2d4364dd4b92c52ef40cd36e, type: 3}
+  m_PrefabInstance: {fileID: 1796107974}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796107975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e617ac95c55644f938929ee87c74b211, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1848173115
 GameObject:
   m_ObjectHideFlags: 0
