@@ -926,7 +926,10 @@ PrefabInstance:
     - {fileID: 4508764514228631058, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5440775512703391113, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1714926176}
   m_SourcePrefab: {fileID: 100100000, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
 --- !u!1001 &271215281
 PrefabInstance:
@@ -3816,7 +3819,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1863027845749845686, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
   m_PrefabInstance: {fileID: 211217899}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1333606406}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dc00acba62e12d499ca07f1f7cf6ab0, type: 3}
@@ -4047,6 +4050,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8983e9bc37f6c454ab5db09cb5c5d1f5, type: 3}
+--- !u!1 &1333606406 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5440775512703391113, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
+  m_PrefabInstance: {fileID: 211217899}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1334530109
 GameObject:
   m_ObjectHideFlags: 0
@@ -5896,12 +5904,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 625215238787759213, guid: 42b45c821e9dc6d419a1e688bf5cfcc1, type: 3}
   m_PrefabInstance: {fileID: 211217899}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1333606406}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a556b31125d21474d977f17b7cfcd2c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+--- !u!114 &1714926176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333606406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a5272d8c0d2fc441900a2141957ba86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Raycast
+  raylenght: 5
+  crosshair: {fileID: 1822638237}
+  InteractKey: 116
+  doorRange: 3
+  pickupRange: 2
 --- !u!1001 &1720958044
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6456,6 +6481,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1817886185}
   m_CullTransparentMesh: 1
+--- !u!114 &1822638237 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5115786876370314620, guid: 9b68e62cf0c8da2489e30ca69a15c029, type: 3}
+  m_PrefabInstance: {fileID: 627602187}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1826007656 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2043401344337886698, guid: 12612a3a13b472340930b43e52b831a0, type: 3}

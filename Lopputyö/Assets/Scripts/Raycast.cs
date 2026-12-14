@@ -1,9 +1,10 @@
+
 using UnityEngine;
 using TMPro;
 
 public class Raycast : MonoBehaviour
 {
-    [Header("Raycast Features")]
+    [Header("Raycast")]
     [SerializeField] private float raylenght = 5f;
 
     private Camera _camera;
@@ -11,8 +12,14 @@ public class Raycast : MonoBehaviour
     [Header("Crosshair")]
     [SerializeField] private TMP_Text crosshair;
 
-    [Header("Input Key")]
+    [Header("Note")]
     [SerializeField] private KeyCode InteractKey = KeyCode.T;
+
+    [Header("Door")]
+    [SerializeField] private float doorRange = 3f;
+
+    [Header("Pickup")]
+    [SerializeField] private float pickupRange = 2f;
 
     private NoteController currentNote;
 
@@ -29,11 +36,12 @@ public class Raycast : MonoBehaviour
             return;
         }
 
+        if (crosshair == null)
+            return;
+
         if (currentNote != null && currentNote.IsOpen)
         {
-            if (crosshair != null)
-                crosshair.text = "";
-
+            crosshair.text = "";
             return;
         }
 
@@ -43,39 +51,66 @@ public class Raycast : MonoBehaviour
             new Vector3(0.5f, 0.5f, 0f)
         );
 
-        RaycastHit[] hits = Physics.RaycastAll(ray, raylenght);
-
-        foreach (RaycastHit hit in hits)
+        if (Physics.Raycast(ray, out RaycastHit hit, raylenght))
         {
+            // 1. NOTE - T
             NoteController note =
                 hit.collider.GetComponentInParent<NoteController>();
 
             if (note != null)
             {
                 currentNote = note;
-                break;
-            }
-        }
 
-        if (crosshair != null)
-        {
-            if (currentNote != null)
-            {
-                // T = WHITE
                 crosshair.text = "T";
-                crosshair.color = new Color(1f, 1f, 1f, 1f);
+                crosshair.color = Color.white;
                 crosshair.faceColor = Color.white;
 
                 if (Input.GetKeyDown(InteractKey))
+                {
                     currentNote.ShowNote();
+                }
+
+                return;
             }
-            else
+
+            // 2. PICKUP - E
+            Item item =
+                hit.collider.GetComponentInParent<Item>();
+
+            if (item != null && hit.distance <= pickupRange)
             {
-                // + = BLACK
-                crosshair.text = "+";
-                crosshair.color = new Color(0f, 0f, 0f, 1f);
-                crosshair.faceColor = Color.black;
+                crosshair.text = "E";
+                crosshair.color = Color.white;
+                crosshair.faceColor = Color.white;
+
+                return;
+            }
+
+            // 3. DOOR / DRAWER - R
+            DoorController door =
+                hit.collider.GetComponentInParent<DoorController>();
+
+            MoveObjectController moveObject =
+                hit.collider.GetComponentInParent<MoveObjectController>();
+
+            MoveableObject moveable =
+                hit.collider.GetComponentInParent<MoveableObject>();
+
+            if (hit.distance <= doorRange &&
+                (door != null ||
+                (moveObject != null && moveable != null)))
+            {
+                crosshair.text = "R";
+                crosshair.color = Color.white;
+                crosshair.faceColor = Color.white;
+
+                return;
             }
         }
+
+        // 4. NORMAL CROSSHAIR - +
+        crosshair.text = "+";
+        crosshair.color = Color.black;
+        crosshair.faceColor = Color.black;
     }
 }
